@@ -1,0 +1,119 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation 'org.projectlombok:lombok:1.18.44'
+    annotationProcessor('org.projectlombok:lombok:1.18.44')
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    compileOnly files("lib/annotations-1.0.6.jar")
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // NanoVG is the legacy 2D renderer. The shipped GUI (ZXZX) does not use it, so the
+    // four jars are compile-time only: they are never packaged and no runtime code may
+    // assume they are present (see render/NanoVg). The tests still load the real
+    // implementation where a test exercises the wrapper.
+    compileOnly files("lib/lwjgl-nanovg-3.4.1.jar")
+    compileOnly files("lib/lwjgl-nanovg-3.4.1-natives-windows.jar")
+    compileOnly files("lib/lwjgl-nanovg-3.4.1-natives-linux.jar")
+    compileOnly files("lib/lwjgl-nanovg-3.4.1-natives-macos.jar")
+    testImplementation files("lib/lwjgl-nanovg-3.4.1.jar")
+    testImplementation files("lib/lwjgl-nanovg-3.4.1-natives-windows.jar")
+    testImplementation files("lib/lwjgl-nanovg-3.4.1-natives-linux.jar")
+    testImplementation files("lib/lwjgl-nanovg-3.4.1-natives-macos.jar")
+
+
+}
+
+tasks.named('test').configure {
+    useJUnitPlatform()
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_version", project.minecraft_version
+    inputs.property "loader_version", project.loader_version
+    filteringCharset "UTF-8"
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version,
+                "minecraft_version": project.minecraft_version,
+                "loader_version": project.loader_version
+    }
+}
+
+def targetJavaVersion = 21
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
+        it.options.release.set(targetJavaVersion)
+    }
+}
+
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+}
+
+def generatedVersionDir = file("${buildDir}/generated/version/java")
+
+sourceSets {
+    main {
+        java.srcDir(generatedVersionDir)
+    }
+}
+
+tasks.register('generateModConstants') {
+    def outFile = new File(generatedVersionDir, "dev/renderbridge/bootstrap/ModConstants.java")
+    outputs.file(outFile)
+    doLast {
+        outFile.parentFile.mkdirs()
+        outFile.text = "package dev.renderbridge.bootstrap;\n\npublic final class ModConstants {\n    public static final String VERSION = \"" + project.version + "\";\n}\n"
+    }
+}
+
+tasks.named('compileJava').configure {
+    dependsOn 'generateModConstants'
+    // No debug attributes in the classes we ship. `SourceFile` is a `Foo.java` name in every
+    // constant pool (a scanner prints it as a mixin path), and `LocalVariableTable` /
+    // `MethodParameters` spell every local and parameter - that is how names we had already
+    // renamed still reached a scanner. Stack traces lose line numbers; nothing else changes.
+    options.debugOptions.debugLevel = "none"
+}
+
+// Dev JAR -> full mod (loader + core ek saath, for local testing)
+jar {
+    archiveFileName = "remu-client-${project.version}-dev.jar"
+
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+
+tasks.named('remapJar') {
+    archiveFileName = "remu-standalone-1.21.11.jar"
+}
+tasks.register('standaloneJar') { dependsOn 'remapJar' }

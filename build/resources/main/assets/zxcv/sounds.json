@@ -1,0 +1,62 @@
+{
+  "smooth_on": {
+    "sounds": [
+      "zxcv:smooth_on"
+    ]
+  },
+  "smooth_off": {
+    "sounds": [
+      "zxcv:smooth_off"
+    ]
+  },
+  "celestial_on": {
+    "sounds": [
+      "zxcv:celestial_on"
+    ]
+  },
+  "celestial_off": {
+    "sounds": [
+      "zxcv:celestial_off"
+    ]
+  },
+  "nursultan_on": {
+    "sounds": [
+      "zxcv:nursultan_on"
+    ]
+  },
+  "nursultan_off": {
+    "sounds": [
+      "zxcv:nursultan_off"
+    ]
+  },
+  "akrien_on": {
+    "sounds": [
+      "zxcv:akrien_on"
+    ]
+  },
+  "akrien_off": {
+    "sounds": [
+      "zxcv:akrien_off"
+    ]
+  },
+  "tech_on": {
+    "sounds": [
+      "zxcv:tech_on"
+    ]
+  },
+  "tech_off": {
+    "sounds": [
+      "zxcv:tech_off"
+    ]
+  },
+  "blop_on": {
+    "sounds": [
+      "zxcv:blop_on"
+    ]
+  },
+  "blop_off": {
+    "sounds": [
+      "zxcv:blop_off"
+    ]
+  }
+}

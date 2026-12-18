@@ -1,0 +1,2 @@
+package dev.renderbridge.feature.attack.quell.utils.items;
+public final class ItemGroups { public record Group(java.util.function.Predicate<net.minecraft.item.Item> predicate){public boolean matches(net.minecraft.item.Item item){return predicate.test(item);}} public static Group axes(){return new Group(item -> item.getDefaultStack().isIn(net.minecraft.registry.tag.ItemTags.AXES));} public static Group swords(){return new Group(item -> item.getDefaultStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS));} }

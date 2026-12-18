@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "renderbridge",
+  "version": "1.0.0+1.21.11",
+  "name": "Remu",
+  "description": "Remu standalone client",
+  "icon": "assets/renderbridge/icon.png",
+  "authors": [
+    "Remu"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.renderbridge.StandaloneEntry"
+    ]
+  },
+  "mixins": [
+    "renderbridge.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api": "*",
+    "fabric": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

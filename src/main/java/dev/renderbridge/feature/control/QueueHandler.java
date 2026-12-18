@@ -1,0 +1,36 @@
+package dev.renderbridge.feature.control;
+
+import dev.renderbridge.compat.InputCompat;
+import dev.renderbridge.feature.FeatureCategory;
+import dev.renderbridge.feature.Feature;
+import dev.renderbridge.util.ProtectedText;
+
+public final class QueueHandler extends Feature {
+    public QueueHandler() {
+        super(ProtectedText.fromInts(new int[]{0x4D,0x79,0x6D,0x75,0x22,0x6F,0x51,0x59}),
+                ProtectedText.fromInts(new int[]{0x52,0x76,0x7F,0x71,0x22,0x4B,0x42,0x4C,0x55,0x2C,0x31,0x29,0x6A,0x28,0x1D,0x08,0x4E,0x13,0xFD,0xFE,0xF7,0xF8,0xA0,0xC9,0xC4,0xC6,0xCB,0xAF,0xB3,0xA7,0xB1,0xE1,0x89,0x9F,0x89,0x8B,0xC2,0x6B,0x62,0x6C,0x75,0x4C,0x5D,0x43,0x4D,0x03,0x37,0x21,0x3E,0x28,0x0F,0x1C,0x06,0x0E,0x40,0xF4,0xF9,0xF9,0xE1,0xD0,0xDF,0xDD,0xDC,0x81,0xB5,0xB2,0xB5,0xB6}),
+                -1,
+                FeatureCategory.CONTROL);
+    }
+
+    @Override
+    public void onEnable() {
+        InputCompat.ENABLED = true;
+        InputCompat.LEFT_SIDE_LAST_PRESS_TIME = 0;
+        InputCompat.RIGHT_SIDE_LAST_PRESS_TIME = 0;
+        InputCompat.FORWARD_SIDE_LAST_PRESS_TIME = 0;
+        InputCompat.BACKWARD_SIDE_LAST_PRESS_TIME = 0;
+        super.onEnable();
+    }
+
+    @Override
+    public void onDisable() {
+        InputCompat.ENABLED = false;
+        InputCompat.LEFT_SIDE_LAST_PRESS_TIME = 0;
+        InputCompat.RIGHT_SIDE_LAST_PRESS_TIME = 0;
+        InputCompat.FORWARD_SIDE_LAST_PRESS_TIME = 0;
+        InputCompat.BACKWARD_SIDE_LAST_PRESS_TIME = 0;
+        super.onDisable();
+    }
+}
+

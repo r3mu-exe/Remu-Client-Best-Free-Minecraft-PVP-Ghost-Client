@@ -1,0 +1,15 @@
+Requirements: JDK 21 or newer, internet for Gradle dependencies.
+Minecraft target: 1.21.11 with Fabric and Fabric API.
+
+Windows: build.bat
+PowerShell: .\gradlew.bat clean build
+Linux/macOS: sh gradlew clean build
+
+Output: build/libs/remu-standalone-1.21.11.jar
+Place that jar in a Fabric 1.21.11 profile's mods folder alongside Fabric API.
+Use one Remu jar per profile.
+
+This package contains the standalone source and required assets. Production
+deployment, server code, signing keys, customer licenses, personal configurations,
+logs and cached build outputs are not included. The wrapper downloads dependencies
+on the first build. The original project is unchanged.
